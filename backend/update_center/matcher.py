@@ -20,7 +20,12 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 def _project_corpus_text(p):
-    parts = [p.get("name") or "", p.get("biz_type") or "", p.get("latest_news") or ""]
+    # region/politician을 안 넣으면 "인천 AX", "박찬대" 같은 고유명사가 기사에 나와도
+    # 매칭 점수에 전혀 반영이 안 됨 — 실사용 중 지적받고 확인해서 추가함.
+    parts = [
+        p.get("name") or "", p.get("biz_type") or "", p.get("latest_news") or "",
+        p.get("region") or "", p.get("politician") or "",
+    ]
     for entry in (p.get("log") or [])[-2:]:
         if entry.get("text"):
             parts.append(entry["text"])
@@ -47,7 +52,8 @@ def top_matches(doc, index, k=3):
     {no, name, region, entry_grade, score} sorted by score desc."""
     title = getattr(doc, "title", None) if hasattr(doc, "title") else doc.get("title", "")
     body = getattr(doc, "body", None) if hasattr(doc, "body") else doc.get("body", "")
-    text = f"{title} {body}"
+    full_text = getattr(doc, "full_text", None) if hasattr(doc, "full_text") else doc.get("full_text")
+    text = f"{title} {full_text or body}"
     query_vec = index["vectorizer"].transform([text])
     sims = cosine_similarity(query_vec, index["matrix"])[0]
     order = sims.argsort()[::-1][:k]

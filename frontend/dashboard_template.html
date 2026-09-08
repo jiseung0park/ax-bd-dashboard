@@ -632,6 +632,7 @@ __FONT_FACE_CSS__
           <button class="nav-tab active" data-view="pledges" type="button">01 정책·사업 파이프라인</button>
           <button class="nav-tab" data-view="intel" type="button">02 선제 진입 기회</button>
           <button class="nav-tab" data-view="anchors" type="button">앵커기업 탐색</button>
+          <button class="nav-tab" data-view="radar" type="button">03 관제센터 알림</button>
         </div>
       </div>
       <div class="nav-chapter" data-chapter="pool">
@@ -732,6 +733,10 @@ __FONT_FACE_CSS__
     __INTEL_HTML__
   </div>
 
+  <!-- ===== 관제센터 알림 (예비) ===== -->
+  <div class="view" id="viewRadar">
+    __RADAR_HTML__
+  </div>
 
 </div>
 
@@ -776,11 +781,11 @@ function isAnchor(r) { return (r[FI.emp]||0) >= 100 || (r[FI.revenue]||0) >= 1e1
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
-const CHAPTER_OF_VIEW = { pledges: 'bd', intel: 'bd', anchors: 'bd', overview: 'pool', explorer: 'pool' };
+const CHAPTER_OF_VIEW = { pledges: 'bd', intel: 'bd', anchors: 'bd', radar: 'bd', overview: 'pool', explorer: 'pool' };
 function switchView(view) {
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const ids = { overview: 'viewOverview', explorer: 'viewExplorer', pledges: 'viewPledges', anchors: 'viewAnchors', intel: 'viewIntel' };
+  const ids = { overview: 'viewOverview', explorer: 'viewExplorer', pledges: 'viewPledges', anchors: 'viewAnchors', intel: 'viewIntel', radar: 'viewRadar' };
   document.getElementById(ids[view]).classList.add('active');
   document.querySelectorAll('.nav-chapter').forEach(c => {
     c.classList.toggle('active', c.dataset.chapter === CHAPTER_OF_VIEW[view]);

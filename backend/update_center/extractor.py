@@ -8,7 +8,13 @@
 """
 import re
 
-EXECUTOR_RE = re.compile(r'([가-힣A-Za-z0-9()]{2,20}?)\s*(?:이|가)?\s*(?:수행|주관|운영|추진)(?:한다|합니다|중)?')
+# 실측(2026-09-07)에서 "AI추진단"의 "AI", "본격 추진"의 "본격" 같은 걸 수행기관으로
+# 잘못 뽑아내는 오탐이 다수 발견됨 — 원인 2가지: (1) 주어조사(이/가)가 선택사항이라
+# 부사(본격/공동/통합)도 동사 앞이면 다 잡힘, (2) 동사 활용 확인이 없어서 "추진단",
+# "운영진" 같은 복합명사 속 "추진"/"운영"까지 매칭됨. 최소 4자 + 이/가 필수 + 하/했/중
+# 활용 확인으로 둘 다 막음(정밀도 우선 — 놓치는 건 사람이 못 보고 넘어가는 정도지만,
+# 오탐은 잘못된 값이 검토대기에 올라가는 거라 훨씬 위험함).
+EXECUTOR_RE = re.compile(r'([가-힣A-Za-z0-9()]{4,20})(?:이|가)\s*(?:수행|주관|운영|추진)\s*(?:하|했|중)')
 BUDGET_RE = re.compile(
     r'(\d[\d,]*(?:\.\d+)?\s*조\s*(?:\d[\d,]*(?:\.\d+)?\s*억)?\s*원|\d[\d,]*(?:\.\d+)?\s*억\s*원)'
 )
@@ -56,7 +62,7 @@ def extract_change_candidates(project, doc):
     doc: RawDocument (매칭된 신규 문서).
     반환: [{field, field_label, old_value, new_value, evidence, url}] — 실제로
     달라지는(또는 새로 채워지는) 필드만 포함, 값이 같으면 후보에 안 올라감."""
-    text = f"{doc.title} {doc.body}"
+    text = f"{doc.title} {getattr(doc, 'full_text', None) or doc.body}"
     candidates = []
 
     new_executor = _guess_executor(text)

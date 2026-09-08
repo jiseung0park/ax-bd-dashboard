@@ -16,6 +16,7 @@ STEPS = [
     ("KPI 스냅샷", PIPELINE_DIR / "kpi_snapshot.py"),
     ("Pool 데이터 추출 (충남 AX 기업)", POOL_DIR / "extract_dashboard_data2.py"),
     ("공약트래커/앵커/기회인텔리전스 HTML 생성", PIPELINE_DIR / "generate_pledge_html.py"),
+    ("관제센터 알림 HTML 생성 (예비)", PIPELINE_DIR / "build_radar_fragment.py"),
     ("폰트 CSS 인라인 빌드", PIPELINE_DIR / "build_font_css.py"),
     ("최종 대시보드 조립", PIPELINE_DIR / "build_dashboard.py"),
 ]

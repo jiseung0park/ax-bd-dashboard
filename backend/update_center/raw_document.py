@@ -15,6 +15,9 @@ class RawDocument:
     published_at: Optional[str]   # "YYYY-MM-DD", None if unknown
     url: str
     collected_at: str = ""
+    thumbnail_url: Optional[str] = None   # og:image에서 뽑아옴, 없으면 None
+    full_text: Optional[str] = None       # 원문 페이지에서 뽑은 본문 전체(근사치) —
+    # API의 짧은 description만으론 "후속 하도급 여지" 같은 판단이 안 돼서 추가함
 
     def __post_init__(self):
         if not self.collected_at:
