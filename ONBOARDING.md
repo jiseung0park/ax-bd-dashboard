@@ -32,7 +32,8 @@ cd backend/pipeline
 
 ## 꼭 지켜주실 것
 - `main` 직접 푸시 금지, 항상 브랜치 → PR
-- ⚠️ **`frontend/dashboard_template.html`은 화면이 전부 한 파일에 몰려있습니다.** "관제센터 탭 다듬기"와 "공통 디자인정리"가 동시에 이 파일을 건드리면 충돌 납니다 — 작업 전 서로 어느 구간(라인)을 건드릴지 미리 얘기하거나, 순서를 정해서 한 명씩 진행해주세요.
+- 공통 CSS는 `frontend/shared_style.css`로 분리돼 있습니다 — "공통 디자인정리" 담당자는 이 파일만 수정하면 되고, `dashboard_template.html`은 건드릴 필요 없습니다.
+- ⚠️ **`frontend/dashboard_template.html`의 공통 `<script>` 블록(네비게이션·데이터로딩 등)은 여전히 한 파일입니다.** 탭별 신규 인터랙션(예: 관제센터 카드 클릭 팝업)은 이 공통 스크립트를 건드리지 말고, **본인 탭의 프래그먼트 생성 스크립트(예: `build_radar_fragment.py`) 안에서 자체 `<script>` 태그로 완결**시켜 주세요. onclick으로 호출되는 함수는 페이지 로딩이 끝난 뒤 실행되니, 이 방식으로도 문제없이 동작합니다.
 - `backend/output/`, `backend/inputs/secrets/` 폴더는 git에 안 올라갑니다(의도된 것) — 신경 안 쓰셔도 됨
 - API 키 등 크레덴셜은 절대 커밋 금지 — `backend/inputs/secrets/`에만 로컬로 저장
 - 색상·크기는 하드코딩 대신 기존 CSS 변수(`var(--*)`) 사용

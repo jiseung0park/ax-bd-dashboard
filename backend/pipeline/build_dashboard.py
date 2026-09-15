@@ -5,6 +5,8 @@ from paths import FRONTEND_DIR, OUTPUT_DIR
 
 with open(FRONTEND_DIR / "dashboard_template.html", "r", encoding="utf-8") as f:
     template = f.read()
+with open(FRONTEND_DIR / "shared_style.css", "r", encoding="utf-8") as f:
+    shared_style_css = f.read()
 with open(OUTPUT_DIR / "pool_data.json", "r", encoding="utf-8") as f:
     data_json = f.read()
 with open(OUTPUT_DIR / "pledge_fragment.html", "r", encoding="utf-8") as f:
@@ -22,7 +24,8 @@ with open(OUTPUT_DIR / "radar_fragment.html", "r", encoding="utf-8") as f:
 with open(OUTPUT_DIR / "anchor_summary.json", "r", encoding="utf-8") as f:
     anchor_json = f.read()
 
-out = template.replace("__FONT_FACE_CSS__", font_css)
+out = template.replace("__SHARED_STYLE_CSS__", shared_style_css)
+out = out.replace("__FONT_FACE_CSS__", font_css)  # shared_style.css 안에 있던 자리라 위 치환 이후에 처리
 out = out.replace("__DATA_JSON__", data_json)
 out = out.replace("__PLEDGE_HTML__", pledge_html)
 out = out.replace("__PLEDGE_JSON__", pledge_json)
